@@ -7,37 +7,25 @@ return {
       "windwp/nvim-ts-autotag",
     },
     config = function()
-      require("nvim-treesitter.configs").setup({
+      require("nvim-treesitter").setup({
         ensure_installed = {
-          "typescript",
-          "tsx",
-          "javascript",
-          "lua",
-          "python",
-          "c_sharp",
-          "html",
-          "css",
-          "json",
-          "jsonc",
-          "yaml",
-          "markdown",
-          "markdown_inline",
-          "bash",
-          "vim",
-          "vimdoc",
-          "regex",
+          "typescript", "tsx", "javascript", "lua", "python",
+          "c_sharp", "html", "css", "json", "jsonc", "yaml",
+          "markdown", "markdown_inline", "bash", "vim", "vimdoc", "regex",
         },
         auto_install = true,
-        highlight = {
-          enable = true,
-          additional_vim_regex_highlighting = false,
-        },
-        indent = {
-          enable = true,
-        },
       })
 
-      -- autotag para HTML/TSX/JSX
+      -- Activa highlight manualmente via autocmd
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function()
+          local ok = pcall(vim.treesitter.start)
+          if not ok then
+            vim.treesitter.stop()
+          end
+        end,
+      })
+
       require("nvim-ts-autotag").setup()
     end,
   },

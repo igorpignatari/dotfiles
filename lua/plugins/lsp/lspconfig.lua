@@ -13,7 +13,6 @@ return {
         require("domains.lsp.keymaps")(bufnr)
       end
 
-      -- Nova API: vim.lsp.config ao invés de lspconfig[server].setup()
       vim.lsp.config("*", {
         capabilities = capabilities,
         on_attach = on_attach,
@@ -51,17 +50,25 @@ return {
           typescript = {
             preferences = {
               preferTypeOnlyAutoImports = true,
+              importModuleSpecifier = "non-relative",
+            },
+            inlayHints = {
+              includeInlayEnumMemberValueHints = true,
             },
           },
           javascript = {
             preferences = {
               preferTypeOnlyAutoImports = true,
+              importModuleSpecifier = "non-relative",
             },
           },
         },
+        -- on_init = function(client)
+        --   client.server_capabilities.documentFormattingProvider = false
+        --   client.server_capabilities.documentRangeFormattingProvider = false
+        -- end,
       })
 
-      -- Habilita todos os servers configurados no mason
       vim.lsp.enable({
         "ts_ls",
         "pyright",

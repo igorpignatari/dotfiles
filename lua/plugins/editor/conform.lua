@@ -5,11 +5,11 @@ return {
     cmd = "ConformInfo",
     opts = {
       formatters_by_ft = {
-        typescript = { "biome", "prettier", stop_after_first = true },
-        typescriptreact = { "biome", "prettier", stop_after_first = true },
-        javascript = { "biome", "prettier", stop_after_first = true },
-        javascriptreact = { "biome", "prettier", stop_after_first = true },
-        json = { "biome", "prettier", stop_after_first = true },
+        typescript = { "biome_apply", "prettier", stop_after_first = true },
+        typescriptreact = { "biome_apply", "prettier", stop_after_first = true },
+        javascript = { "biome_apply", "prettier", stop_after_first = true },
+        javascriptreact = { "biome_apply", "prettier", stop_after_first = true },
+        json = { "biome_apply", "prettier", stop_after_first = true },
         html = { "prettier" },
         css = { "prettier" },
         markdown = { "prettier" },
@@ -18,8 +18,21 @@ return {
         cs = { "csharpier" },
         lua = { "stylua" },
       },
+      formatters = {
+        biome_apply = {
+          command = function()
+            local local_biome = vim.fn.findfile("node_modules/.bin/biome", vim.fn.getcwd() .. ";")
+            if local_biome ~= "" then
+              return local_biome
+            end
+            return "biome"
+          end,
+          args = { "check", "--apply", "--stdin-file-path", "$FILENAME" },
+          stdin = true,
+        },
+      },
       format_on_save = {
-        timeout_ms = 500,
+        timeout_ms = 1000, -- aumentei pq o --apply é mais lento
         lsp_fallback = true,
       },
     },
