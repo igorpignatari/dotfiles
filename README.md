@@ -54,6 +54,7 @@
     │   │   ├── mason.lua
     │   │   ├── lspconfig.lua
     │   │   ├── blink.lua
+    │   │   ├── treesitter.lua
     │   │   └── saga.lua
     │   └── dap/
     │       ├── nvim-dap.lua
@@ -114,6 +115,7 @@
 | [x] | [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim) | Bridge between mason and lspconfig |
 | [x] | [blink.cmp](https://github.com/saghen/blink.cmp) | Autocomplete — `<Tab>` / `<CR>` to accept, `<C-j/k>` to navigate |
 | [x] | [lspsaga.nvim](https://github.com/nvimdev/lspsaga.nvim) | Enhanced LSP UI — hover, rename, code actions, outline, diagnostics |
+| [x] | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Treesitter integration |
 | [x] | [lazydev.nvim](https://github.com/folke/lazydev.nvim) | Lua LSP for Neovim config development |
 | [x] | [SchemaStore.nvim](https://github.com/b0o/SchemaStore.nvim) | JSON schemas for jsonls |
 
