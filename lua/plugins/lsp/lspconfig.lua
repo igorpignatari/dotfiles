@@ -46,6 +46,21 @@ return {
         },
       })
 
+      vim.lsp.config("ts_ls", {
+        settings = {
+          typescript = {
+            preferences = {
+              preferTypeOnlyAutoImports = true,
+            },
+          },
+          javascript = {
+            preferences = {
+              preferTypeOnlyAutoImports = true,
+            },
+          },
+        },
+      })
+
       -- Habilita todos os servers configurados no mason
       vim.lsp.enable({
         "ts_ls",
