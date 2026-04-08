@@ -27,7 +27,7 @@ return {
             end
             return "biome"
           end,
-          args = { "check", "--apply", "--stdin-file-path", "$FILENAME" },
+          args = { "check", "--write", "--unsafe", "--stdin-file-path", "$FILENAME" },
           stdin = true,
         },
       },
